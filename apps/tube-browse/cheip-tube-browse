@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+umask 077
+: "${HOME:?HOME is required}"
+lib=/usr/lib/cheip-tube-browse
+# Separate app data and keyring identity from any upstream yt-rs installation.
+export YT_RS_CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/cheip-tube-browse"
+export YT_RS_DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/cheip-tube-browse"
+export YT_RS_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/cheip-tube-browse"
+export YT_RS_APP_ID=io.cheip.TubeBrowse
+mkdir -p "$YT_RS_CONFIG_DIR/plugins/cheip-sirius" "$YT_RS_DATA_DIR" "$YT_RS_CACHE_DIR"
+seed() {
+    # A later package release must not overwrite settings or edits.
+    if [ ! -e "$2" ] && [ ! -L "$2" ]; then
+        (set -C; cat "$1" > "$2")
+    fi
+}
+seed "$lib/default-settings.json" "$YT_RS_CONFIG_DIR/settings.json"
+seed "$lib/phone.lua" "$YT_RS_CONFIG_DIR/plugins/cheip-sirius/init.lua"
+exec "$lib/yt-rs" "$@"

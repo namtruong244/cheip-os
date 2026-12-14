@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Cheip Tube Browse
+Comment=Find videos, browse channels, and play in a native window
+Exec=cheip-tube-browse
+Icon=video-display
+Terminal=false
+Categories=AudioVideo;Video;
+StartupNotify=true

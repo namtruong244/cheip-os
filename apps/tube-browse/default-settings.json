@@ -1,0 +1,6 @@
+{
+  "autoplay": false,
+  "ambient": false,
+  "live_chat_hidden": true,
+  "disabled_plugins": ["notifications"]
+}
