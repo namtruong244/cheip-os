@@ -1,4 +1,4 @@
-# Cheip Tube Browse 0.2 Alpha
+# Cheip Tube Browse 0.3 Alpha
 
 Native GTK4/libadwaita client for the Debian 13 ARM64 Sirius test route.
 Uses the unchanged [shinyvision/yt-rs v1.1.0](https://github.com/shinyvision/yt-rs/releases/tag/v1.1.0)
@@ -9,15 +9,22 @@ browse Home, search, open channels and, after signing in, browse subscriptions a
 
 The Cheip profile asks for a 390×760 starting window, turns off ambient effects,
 autoplay, and the independent notification sign-in on a fresh profile. It
-prefers a stream at or below 480p/30fps if offered (prefers H.264), without
-removing the manual quality menu. This profile is reversible and does not alter
-an existing yt-rs installation. It does not force GPU decoding. No mobile frame
+adds a persistent **HD** button in the player. Choose 480p (Light), 720p (HD),
+1080p (Full HD, default), or Maximum available. The first three modes prefer
+a stream at or below their target and 30fps where possible, with H.264 preferred
+at the same resolution. If the current video has no matching format, it keeps
+the current stream. The original manual quality menu is still available.
+Maximum may select higher frame rates or up to 4K when a video offers it; this
+is not a claim that the Mi 8 SE can decode 4K smoothly. This profile is reversible and does not alter
+an existing yt-rs installation. Upgrading preserves the Cheip account and
+settings; the unedited 0.2 phone plugin is archived on first launch. If you
+customized that plugin, disable it in **Plugins** if it conflicts with HD. It does not force GPU decoding. No mobile frame
 rate, live login, or third-party playback compatibility is implied by packaging.
 
 ## Install on Debian 13 arm64
 
 ```sh
-sudo apt install './cheip-tube-browse_0.2.0~alpha1+yt-rs1.1.0_arm64.deb'
+sudo apt install './cheip-tube-browse_0.3.0~alpha1+yt-rs1.1.0_arm64.deb'
 cheip-tube-browse
 ```
 

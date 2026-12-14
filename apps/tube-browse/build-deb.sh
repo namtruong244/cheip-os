@@ -26,4 +26,4 @@ tar -xOzf "$work/release.tar.gz" "$archive/yt-rs" > "$pkg/usr/lib/cheip-tube-bro
 chmod 0755 "$pkg/usr/lib/cheip-tube-browse/yt-rs"
 tar -xOzf "$work/release.tar.gz" "$archive/LICENSE" > "$pkg/usr/share/doc/cheip-tube-browse/copyright"
 LC_ALL=C readelf -h "$pkg/usr/lib/cheip-tube-browse/yt-rs" | grep -q 'Machine:.*AArch64'
-dpkg-deb --root-owner-group --build "$pkg" "$out/cheip-tube-browse_0.2.0~alpha1+yt-rs1.1.0_arm64.deb"
+dpkg-deb --root-owner-group --build "$pkg" "$out/cheip-tube-browse_0.3.0~alpha1+yt-rs1.1.0_arm64.deb"

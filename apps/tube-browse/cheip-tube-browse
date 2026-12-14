@@ -8,7 +8,7 @@ export YT_RS_CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/cheip-tube-browse"
 export YT_RS_DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/cheip-tube-browse"
 export YT_RS_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/cheip-tube-browse"
 export YT_RS_APP_ID=io.cheip.TubeBrowse
-mkdir -p "$YT_RS_CONFIG_DIR/plugins/cheip-sirius" "$YT_RS_DATA_DIR" "$YT_RS_CACHE_DIR"
+mkdir -p "$YT_RS_CONFIG_DIR/plugins/cheip-sirius-hd" "$YT_RS_DATA_DIR" "$YT_RS_CACHE_DIR"
 seed() {
     # A later package release must not overwrite settings or edits.
     if [ ! -e "$2" ] && [ ! -L "$2" ]; then
@@ -16,5 +16,18 @@ seed() {
     fi
 }
 seed "$lib/default-settings.json" "$YT_RS_CONFIG_DIR/settings.json"
-seed "$lib/phone.lua" "$YT_RS_CONFIG_DIR/plugins/cheip-sirius/init.lua"
+# Move only the unchanged 0.2 shipped preset aside; never touch a custom plugin.
+legacy="$YT_RS_CONFIG_DIR/plugins/cheip-sirius/init.lua"
+if [ -f "$legacy" ] && [ ! -L "$legacy" ]; then
+    digest=$(sha256sum < "$legacy")
+    if [ "${digest%% *}" = 3e6a26c3e02566e3da6de476472f23fe3ba9665d9a5cb1fc8bec65e24aa521bd ]; then
+        mv -f -- "$legacy" "$(mktemp "$legacy.alpha1.XXXXXX")"
+    else
+        printf '%s\n' 'Custom 0.2 Cheip preset preserved. Disable it in Plugins if it conflicts with HD presets.' >&2
+    fi
+fi
+managed="$YT_RS_CONFIG_DIR/plugins/cheip-sirius-hd/init.lua"
+if [ ! -e "$managed" ] && [ ! -L "$managed" ]; then
+    ln -s "$lib/phone.lua" "$managed"
+fi
 exec "$lib/yt-rs" "$@"
