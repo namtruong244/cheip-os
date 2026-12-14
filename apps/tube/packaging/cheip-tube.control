@@ -1,0 +1,11 @@
+Package: cheip-tube
+Version: 0.1.0~alpha1
+Section: video
+Priority: optional
+Architecture: arm64
+Maintainer: Cheip Tube contributors
+Depends: mpv, yt-dlp, zenity
+Recommends: nodejs (>= 22) | deno (>= 2.3)
+Description: Native YouTube link launcher for CheipOS on Debian
+ A lightweight Rust launcher for public videos using yt-dlp and mpv.
+ It does not include a browser, an Android container, or a video extractor.

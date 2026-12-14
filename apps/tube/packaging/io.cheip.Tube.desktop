@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Cheip Tube
+Comment=Play a public YouTube video in mpv
+Exec=cheip-tube
+Icon=video-display
+Terminal=false
+Categories=AudioVideo;Video;
+StartupNotify=false

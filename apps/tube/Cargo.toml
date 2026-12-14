@@ -1,0 +1,12 @@
+[package]
+name = "cheip-tube"
+version = "0.1.0-alpha.1"
+edition = "2024"
+rust-version = "1.85"
+description = "A native CheipOS player launcher for public YouTube links"
+license = "GPL-3.0-or-later"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
